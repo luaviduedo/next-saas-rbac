@@ -1,4 +1,4 @@
-'user server'
+'use server'
 
 import { getCurrentOrg } from '@/auth/auth'
 import { removeMember } from '@/http/remove-member'
