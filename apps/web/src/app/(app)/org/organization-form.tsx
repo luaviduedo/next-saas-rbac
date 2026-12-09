@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+
 import { useFormState } from '@/app/hooks/use-form-state'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -28,6 +30,16 @@ export function OrganizationForm({
 
   const [{ success, message, errors }, handleSubmit, isPending] =
     useFormState(formAction)
+
+  const [shouldAttachUsersByDomain, setShouldAttachUsersByDomain] = useState(
+    initialData?.shouldAttachUsersByDomain ?? false
+  )
+
+  useEffect(() => {
+    setShouldAttachUsersByDomain(
+      initialData?.shouldAttachUsersByDomain ?? false
+    )
+  }, [initialData?.shouldAttachUsersByDomain])
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -85,7 +97,8 @@ export function OrganizationForm({
             name="shouldAttachUsersByDomain"
             id="shouldAttachUsersByDomain"
             className="translate-y-0.5"
-            defaultChecked={initialData?.shouldAttachUsersByDomain}
+            checked={shouldAttachUsersByDomain}
+            onCheckedChange={setShouldAttachUsersByDomain}
           />
           <label htmlFor="shouldAttachUsersByDomain" className="space-y-1">
             <span className="text-sm leading-none font-medium">
