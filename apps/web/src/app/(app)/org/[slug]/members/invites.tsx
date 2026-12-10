@@ -1,10 +1,7 @@
 import { ability, getCurrentOrg } from '@/auth/auth'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { getInvites } from '@/http/get-invites'
-import { XOctagon } from 'lucide-react'
 import { RevokeInviteButton } from './revoke-invite-button'
 
 export async function Invites() {
