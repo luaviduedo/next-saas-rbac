@@ -5,7 +5,7 @@ import { Plus } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function Projects() {
-  const currentOrg = getCurrentOrg()
+  const currentOrg = await getCurrentOrg()
   const permission = await ability()
   return (
     <div className="space-y-4">
