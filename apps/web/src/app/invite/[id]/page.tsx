@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Separator } from '@/components/ui/separator'
 import { getInvite } from '@/http/get-invite'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
@@ -39,6 +40,8 @@ export default async function InvitePage({ params }: InvitePageProps) {
             <span className="text-xs">{dayjs(invite.createdAt).fromNow()}</span>
           </p>
         </div>
+
+        <Separator />
       </div>
     </div>
   )
