@@ -23,11 +23,11 @@ export default async function InvitePage({ params }: InvitePageProps) {
 
   const { invite } = await getInvite(inviteId)
 
-  const isUserAuthenticated = isAuthenticated()
+  const isUserAuthenticated = await isAuthenticated()
 
   let currentUserEmail = null
 
-  if (await isUserAuthenticated) {
+  if (isUserAuthenticated) {
     const { user } = await auth()
 
     currentUserEmail = user.email
